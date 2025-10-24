@@ -1,0 +1,355 @@
+/* --- General Styles & Background --- */
+body {
+    font-family: 'Poppins', sans-serif; /* Menggunakan Poppins, jika tidak ada fallback ke sans-serif */
+    
+    /* Ganti ke background gambar lokal */
+    background-image: url('images/background.png'); 
+    background-size: cover; 
+    background-position: center center; 
+
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    padding: 20px;
+    box-sizing: border-box;
+    overflow-x: hidden; /* Mencegah scroll horizontal */
+}
+@import url('httpsa://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap');
+/* Import Poppins font from Google Fonts */
+
+/* --- Main Container Wrapper --- */
+.wrapper {
+    width: min(100%, 92vw);
+    max-width: 760px; /* Lebar maksimum untuk kontainer */
+    text-align: center;
+    transition: all 0.5s ease-in-out;
+    margin-inline: auto;
+}
+
+/* --- Header Logo & Title --- */
+.header {
+    margin-bottom: 30px;
+}
+.header img.logo-title {
+    width: clamp(200px, 90%, 520px); /* Sesuaikan ukuran logo secara fluid */
+    max-width: 100%;
+    height: auto;
+    margin-bottom: 15px;
+}
+
+/* --- Card Styles (untuk semua tampilan) --- */
+.card {
+    background-color: #01876C; /* <- WARNA SUDAH DIGANTI */
+    border-radius: 20px;
+    padding: clamp(20px, 4vw, 40px) clamp(16px, 5vw, 40px);
+    box-sizing: border-box;
+    width: 100%;
+    color: white;
+}
+
+/* --- Section Styling (untuk mengontrol visibilitas halaman) --- */
+.section {
+    display: none; /* Default sembunyi */
+    animation: fadeIn 0.6s ease-out;
+}
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- Countdown Section (Image 1) --- */
+#countdownSection {
+    /* padding: 40px; */ /* Padding disesuaikan dengan card */
+}
+.countdown-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: clamp(8px, 2.5vw, 15px);
+    align-items: center;
+    margin-top: 20px;
+    margin-bottom: clamp(24px, 6vw, 40px);
+}
+.countdown-item {
+    background-color: #2e9f78; /* Warna hijau lebih gelap */
+    border-radius: 10px;
+    padding: clamp(8px, 2vw, 12px) clamp(10px, 2.5vw, 15px);
+    font-size: clamp(1.2rem, 4.5vw, 2.2rem);
+    font-weight: 800;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 64px;
+    height: clamp(56px, 10vw, 80px);
+    flex-direction: column;
+    gap: 5px;
+}
+
+.countdown-label {
+    font-size: clamp(0.7rem, 2vw, 0.9rem);
+    font-weight: 400;
+}
+
+.countdown-item img { /* Untuk ikon jam */
+    width: clamp(28px, 7vw, 45px);
+    height: clamp(28px, 7vw, 45px);
+}
+#countdownSection .btn-cek-pengumuman {
+    background-color: #fff;
+    color: #429068;
+    padding: clamp(12px, 2.5vw, 15px) clamp(24px, 5vw, 40px);
+    border: none;
+    border-radius: 999px;
+    font-size: clamp(1rem, 3.2vw, 1.2rem);
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+#countdownSection .btn-cek-pengumuman:hover {
+    background-color: #019C7D;
+    color: #fff;
+    transform: translateY(-2px);
+}
+.star-icon {
+    width: 25px; /* Ukuran bintang */
+    height: 25px;
+}
+
+/* --- Input Form Section (Image 2) --- */
+#inputFormSection {
+    /* padding: 40px; */
+}
+#inputFormSection p {
+    font-size: 1.1em;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+#inputFormSection .input-group {
+    margin-bottom: 25px;
+}
+#inputFormSection input[type="text"] {
+    width: 100%;
+    padding: 15px 20px;
+    font-size: 1.1em;
+    border: none;
+    border-radius: 10px;
+    box-sizing: border-box;
+    background-color: #e6f7ed; /* Warna input terang */
+    color: #333;
+    text-align: center;
+    font-weight: 600;
+}
+#inputFormSection input[type="text"]::placeholder {
+    color: #888;
+}
+#inputFormSection input[type="text"]:focus {
+    outline: 3px solid #f7a04f; 
+}
+.note-text {
+    font-size: 0.9em;
+    font-style: italic;
+    margin-top: 30px;
+    color: rgba(255,255,255,0.8);
+    line-height: 1.4;
+}
+#inputFormSection .btn-cek-status {
+    background-color: #f7a04f; /* Warna oranye */
+    color: white;
+    padding: 15px 40px;
+    border: none;
+    border-radius: 50px;
+    font-size: 1.2em;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    margin-top: 30px;
+    width: 80%; /* Lebar tombol */
+    max-width: 300px;
+}
+#inputFormSection .btn-cek-status:hover {
+    background-color: #e58a3c;
+    transform: translateY(-2px);
+}
+
+/* --- Loading Spinner --- */
+#loadingSection {
+    text-align: center;
+    color: white;
+}
+.spinner {
+    border: 8px solid rgba(255,255,255,0.3);
+    border-top: 8px solid white;
+    border-radius: 50%;
+    width: 60px;
+    height: 60px;
+    animation: spin 1s linear infinite;
+    margin: 30px auto 20px auto;
+}
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+#loadingSection p {
+    font-size: 1.2em;
+    font-weight: 500;
+    margin-top: 15px;
+}
+
+/* --- Result Section (Lulus & Tidak Lulus) --- */
+#resultLulusSection, #resultGagalSection {
+    /* padding: 40px; */
+}
+.result-title {
+    font-size: clamp(1.25rem, 4.5vw, 1.8rem);
+    font-weight: 800;
+    margin-bottom: clamp(12px, 3vw, 20px);
+    line-height: 1.3;
+}
+.result-subtitle {
+    font-size: clamp(1rem, 3.6vw, 1.2rem);
+    font-weight: 600;
+    margin-bottom: clamp(16px, 4.5vw, 30px);
+    line-height: 1.5;
+}
+.result-name, .result-school {
+    font-size: clamp(1.4rem, 6.5vw, 2.5rem); /* Ukuran font besar untuk nama */
+    font-weight: 800;
+    margin: clamp(10px, 2.4vw, 15px) 0;
+    line-height: 1.2;
+    word-wrap: break-word; /* Biar nama panjang gak overflow */
+}
+.result-school {
+    font-size: clamp(1.1rem, 5vw, 1.8rem); /* Ukuran font lebih kecil untuk sekolah */
+}
+.result-actions {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: clamp(16px, 4vw, 25px);
+    margin-top: clamp(24px, 6vw, 40px);
+    flex-wrap: wrap;
+}
+.qr-code-box, .gform-box {
+    background-color: #2e9f78;
+    border-radius: 15px;
+    padding: clamp(12px, 2.8vw, 20px) clamp(16px, 3.5vw, 25px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    color: white;
+    font-weight: 600;
+    font-size: clamp(0.95rem, 3.2vw, 1.1rem);
+}
+.qr-code-box img {
+    width: clamp(88px, 18vw, 140px);
+    height: clamp(88px, 18vw, 140px);
+    border-radius: 8px;
+    background-color: white; /* Untuk background QR code */
+    padding: 5px;
+}
+.gform-box a {
+    color: white;
+    text-decoration: none;
+    background-color: #f7a04f;
+    padding: clamp(8px, 2.2vw, 10px) clamp(16px, 3vw, 20px);
+    border-radius: 999px;
+    font-size: clamp(0.9rem, 2.8vw, 1rem);
+    font-weight: 700;
+    transition: background-color 0.3s ease;
+}
+.gform-box a:hover {
+    background-color: #e58a3c;
+}
+
+/* --- Result Gagal Section (Image 4) --- */
+#resultGagalSection .message {
+    font-size: 1.5em;
+    font-weight: 700;
+    margin-top: 30px;
+    line-height: 1.4;
+}
+#resultGagalSection .note-text-gagal {
+    font-size: 1.1em;
+    font-weight: 600;
+    margin-top: 30px;
+    line-height: 1.6;
+    color: rgba(255,255,255,0.9);
+    word-wrap: break-word; /* Biar gak overflow */
+}
+.btn-kembali {
+    background-color: #019C7D;
+    color: white;
+    padding: clamp(10px, 2.2vw, 12px) clamp(18px, 3vw, 25px);
+    border: none;
+    border-radius: 999px;
+    font-size: clamp(1rem, 3.2vw, 1.1rem);
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    margin-top: clamp(24px, 6vw, 40px);
+}
+.btn-kembali:hover {
+    background-color: #087561;
+}
+
+/* ============================================================
+   ATURAN WARNA BARU UNTUK KARTU (LULUS / GAGAL)
+============================================================
+*/
+
+/* Secara default, kartu berwarna hijau (#01876C) 
+   Kita hanya perlu menambahkan style untuk GAGAL.
+*/
+
+.card-gagal {
+    background-color: #E04B4B; /* Warna Merah untuk Gagal */
+}
+
+/* Tombol "Kembali" di halaman GAGAL juga harus diubah
+   agar tidak berwarna hijau
+*/
+.card-gagal .btn-kembali {
+    background-color: #B32A2A; /* Warna Merah Tombol */
+    color: white;
+}
+
+.card-gagal .btn-kembali:hover {
+    background-color: #8C2121; /* Warna Merah Tombol (Hover) */
+}
+
+
+
+/* ============================================================
+   KODE RESPONSIVE BARU (UNTUK LAYAR HP)
+============================================================
+*/
+/* Tablet breakpoint */
+@media (max-width: 900px) {
+    .wrapper { max-width: 680px; }
+    .countdown-grid { grid-template-columns: repeat(4, 1fr); }
+}
+
+/* Phone breakpoint */
+@media (max-widget: 650px) {
+    .wrapper { max-width: 100%; }
+    .countdown-grid { grid-template-columns: repeat(4, 1fr); }
+}
+
+/* Small phone breakpoint */
+@media (max-width: 420px) {
+    .countdown-grid { 
+        grid-template-columns: repeat(2, 1fr); /* <- Jadi 2 kolom */
+    } 
+    #countdownTime { 
+        /* grid-column: span 2; */ /* <-- INI DIHAPUS BIAR SEJAJAR 2x2 */
+        font-size: clamp(1.2rem, 4.5vw, 2.2rem); /* Kembalikan font normal */
+    }
+}

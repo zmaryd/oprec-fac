@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pengumuman OPREC FAC 26/28</title>
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="wrapper">
+        <header class="header">
+            <img src="httpsa://i.imgur.com/KzDqMhB.png" alt="Logo OPREC Forum Anak Cianjur" class="logo-title">
+        </header>
+
+        <main class="card" id="mainCard">
+            
+            <div id="countdownSection" class="section">
+                <div class="countdown-grid">
+                    <div class="countdown-item">
+                        <span id="countdownDays">0</span>
+                        <span class="countdown-label">Hari</span>
+                    </div>
+                    <div class="countdown-item">
+                        <span id="countdownHours">0</span>
+                        <span class="countdown-label">Jam</span>
+                    </div>
+                    <div class="countdown-item">
+                        <span id="countdownMinutes">0</span>
+                        <span class="countdown-label">Menit</span>
+                    </div>
+                    <div class="countdown-item">
+                        <span id="countdownSeconds">0</span>
+                        <span class="countdown-label">Detik</span>
+                    </div>
+                </div>
+                <button onclick="showInputForm()" class="btn-cek-pengumuman">
+                    <img src="images/star.png" alt="Star" class="star-icon">
+                    CEK PENGUMUMAN
+                    <img src="images/star.png" alt="Star" class="star-icon">
+                </button>
+            </div>
+
+            <div id="inputFormSection" class="section">
+                <p>Masukkan Nama dan Asal Sekolah Anda</p>
+                <div class="input-group">
+                    <input type="text" id="inputNama" placeholder="Nama Lengkap">
+                </div>
+                <div class="input-group">
+                    <input type="text" id="inputSekolah" placeholder="Asal Sekolah">
+                </div>
+                <p class="note-text">*Pastikan nama dan asal sekolah sesuai dengan data yang tersedia pada pengumuman tahap 2.</p>
+                <button onclick="cekKelulusan()" class="btn-cek-status">Cek Status Kelulusan</button>
+            </div>
+
+            <div id="loadingSection" class="section">
+                <div class="spinner"></div>
+                <p>Sedang memverifikasi data kelulusan Anda...</p>
+            </div>
+
+            <div id="verificationCountdownSection" class="section" style="display: none;">
+                <p class="result-title">Verifikasi Berhasil!</p>
+                <p>Pengumuman akan ditampilkan dalam...</p>
+                <p id="verificationCountdownText" class="countdown-text">20</p>
+            </div>
+            
+            <div id="resultLulusSection" class="section">
+                <p class="result-title">Selamat Anda Dinyatakan LULUS seleksi</p>
+                <p class="result-subtitle">Open Recruitment Forum Anak Daerah Kabupaten Cianjur Periode 2026/2028</p>
+                <p class="result-name" id="lulusNama"></p>
+                <p class="result-school" id="lulusSekolah"></p>
+                <div class="result-actions">
+                    <div class="qr-code-box">
+                        <img src="images/qrcodegrup.png" alt="QR Code" id="qrCodeImage">
+                        <span>Scan QR Code Grup WA</span>
+                    </div>
+                    <div class="gform-box">
+                        <span>SILAHKAN HUBUNGI PENYELENGGARA DAN MOHON UNTUK MENGISI FORMULIR DAFTAR ULANG</span>
+                        <a href="https://forms.gle/DCcY8sLuH4jvFjqS9" target="_blank">Link GForm</a>
+                    </div>
+                </div>
+                <button onclick="resetToCountdown()" class="btn-kembali">Kembali</button>
+            </div>
+
+            <div id="resultGagalSection" class="section">
+                <p class="result-title">Maaf Anda Dinyatakan TIDAK LULUS seleksi</p>
+                <p class="result-subtitle">Open Recruitment Forum Anak Daerah Kabupaten Cianjur Periode 2026/2028</p>
+                <p class="message">
+                    Jangan patah semangat karena kesempatan selalu menemani kamu di dalam setiap doa yang kamu panjatkan!
+                </p>
+                <p class="note-text-gagal" id="gagalNamaSekolah"></p>
+                <button onclick="resetToCountdown()" class="btn-kembali">Kembali</button>
+            </div>
+
+        </main>
+    </div>
+
+    <script src="config.js"></script>
+    <script src="data.js"></script>
+    <script src="countdown.js"></script>
+    <script src="script.js"></script>
+    <script src="httpsa://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+</body>
+</html>
